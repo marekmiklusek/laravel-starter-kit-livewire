@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1b9787d22b37ffe0b2592dc1184fea7b",
+    "content-hash": "bbfd90e6d25367d43bd7f4fd556eaf82",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2656,16 +2656,16 @@
         },
         {
             "name": "marekmiklusek/database-backup",
-            "version": "v2.0.3",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/marekmiklusek/database-backup.git",
-                "reference": "a95c7f24b15bb59274e011ae87c82abfe40cb9e2"
+                "reference": "5ffb896e6d82c58384cdd333ddd72995a6d20511"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/marekmiklusek/database-backup/zipball/a95c7f24b15bb59274e011ae87c82abfe40cb9e2",
-                "reference": "a95c7f24b15bb59274e011ae87c82abfe40cb9e2",
+                "url": "https://api.github.com/repos/marekmiklusek/database-backup/zipball/5ffb896e6d82c58384cdd333ddd72995a6d20511",
+                "reference": "5ffb896e6d82c58384cdd333ddd72995a6d20511",
                 "shasum": ""
             },
             "require": {
@@ -2722,10 +2722,10 @@
             ],
             "support": {
                 "issues": "https://github.com/marekmiklusek/database-backup/issues",
-                "source": "https://github.com/marekmiklusek/database-backup/tree/v2.0.3"
+                "source": "https://github.com/marekmiklusek/database-backup/tree/v2.1.0"
             },
-            "time": "2026-09-05T08:57:22+00:00",
-            "published-time": "2026-09-05T08:57:52+00:00"
+            "time": "2026-11-28T07:43:30+00:00",
+            "published-time": "2026-11-28T07:51:57+00:00"
         },
         {
             "name": "marekmiklusek/laravel-slack-errors",

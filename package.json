@@ -11,7 +11,7 @@
     "dependencies": {
         "@laravel/passkeys": "^0.4.1",
         "@tailwindcss/vite": "^4.3.5",
-        "autoprefixer": "^10.7.0",
+        "autoprefixer": "^10.7.1",
         "axios": "^1.21.1",
         "concurrently": "^10.0.7",
         "laravel-vite-plugin": "^3.2",
@@ -27,7 +27,7 @@
         "prettier-plugin-tailwindcss": "^0.8.1"
     },
     "optionalDependencies": {
-        "@rollup/rollup-linux-x64-gnu": "4.68.8",
+        "@rollup/rollup-linux-x64-gnu": "4.69.0",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
         "lightningcss-linux-x64-gnu": "^1.33.0"
     }

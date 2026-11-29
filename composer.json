@@ -16,7 +16,7 @@
         "laravel/tinker": "^3.1.0",
         "livewire/flux": "^2.21.0",
         "livewire/volt": "^1.11.2",
-        "marekmiklusek/database-backup": "^2.0.3",
+        "marekmiklusek/database-backup": "^2.1.0",
         "marekmiklusek/laravel-slack-errors": "^2.0",
         "nunomaduro/essentials": "^1.2.0"
     },
