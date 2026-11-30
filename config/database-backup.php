@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use MarekMiklusek\DatabaseBackup\Events\BackupFailed;
+use MarekMiklusek\DatabaseBackup\Events\BackupCreated;
+
 return [
 
     /*
@@ -165,7 +168,7 @@ return [
     */
 
     'events' => [
-        MarekMiklusek\DatabaseBackup\Events\BackupCreated::class,
-        MarekMiklusek\DatabaseBackup\Events\BackupFailed::class,
+        BackupCreated::class,
+        BackupFailed::class,
     ],
 ];
