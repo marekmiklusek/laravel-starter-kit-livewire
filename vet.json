@@ -133,8 +133,8 @@
             "hash": "tree-v2:1021e0683cc51c9cc363ea63ade1c121016aef242071687432e7a72343f8689e"
         },
         "marekmiklusek/database-backup": {
-            "version": "v2.1.0",
-            "hash": "tree-v2:34cb4af7a8f5365c893e3c173cf6bae5c4b8a5d964de831277d8518dd27c926e"
+            "version": "v3.0.0",
+            "hash": "tree-v2:26fcbab3b1043507089a20e0345721d2f98823022fe631281b0ba771bfb2ecae"
         },
         "marekmiklusek/laravel-slack-errors": {
             "version": "v2.0.0",
