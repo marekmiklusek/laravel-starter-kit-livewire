@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-use MarekMiklusek\DatabaseBackup\Events\BackupFailed;
-use MarekMiklusek\DatabaseBackup\Events\BackupCreated;
-
 return [
 
     /*
@@ -12,34 +9,31 @@ return [
     | Database Connection / SSL Configuration
     |--------------------------------------------------------------------------
     |
-    | mysqldump can be stricter about TLS than the app's PDO connection.
-    | If your DB server forces TLS (common after moving to a managed host),
-    | mysqldump may fail with:
-    |   "TLS/SSL error: Certificate verification failure: ... NOT trusted"
-    |
-    | Set the SSL mode below (usually via the MYSQL_SSL_MODE env var):
+    | The package always asks the dump client for an encrypted connection and
+    | skips certificate verification unless you hand it a CA certificate, so a
+    | server that forces TLS works without setting anything below.
     |
     | - ssl_mode:
-    |     null       -> no SSL options passed (default, backwards compatible)
-    |     'REQUIRED' -> force encrypted connection WITHOUT certificate verify
-    |                   (use when you don't have the server's CA cert)
+    |     null           -> encrypt, do not verify the certificate (default)
+    |     'REQUIRED'     -> same as null, spelled out
     |     'VERIFY_CA' / 'VERIFY_IDENTITY' -> require + verify (needs ssl_ca)
     |
     | - ssl_ca: absolute path to the server's CA certificate (.pem).
     |           Leave null if you don't have it.
     |
-    | - dump_client: which dump client dialect to emit SSL options for.
+    | - dump_client: which dump dialect to emit SSL options for.
+    |     null      -> auto-detect: mariadb when mariadb-dump is on the PATH,
+    |                  mysql otherwise (default)
     |     'mysql'   -> uses ssl-mode=... (MySQL 5.7+/8)
     |     'mariadb' -> uses ssl + ssl-verify-server-cert (MariaDB / mariadb-dump)
-    |   MariaDB servers reject `ssl-mode` with "unknown variable 'ssl-mode'",
-    |   so set this to 'mariadb' when your server runs MariaDB.
+    |   Only pin this when auto-detection guesses wrong.
     |
     */
 
     'database' => [
         'ssl_mode' => env('MYSQL_SSL_MODE'),
         'ssl_ca' => env('MYSQL_ATTR_SSL_CA'),
-        'dump_client' => env('DB_BACKUP_DUMP_CLIENT', 'mysql'),
+        'dump_client' => env('DB_BACKUP_DUMP_CLIENT'),
 
         // Dump binary to invoke. Leave null to derive it from dump_client
         // ('mariadb' -> mariadb-dump, else mysqldump). Set an explicit path
@@ -56,20 +50,30 @@ return [
     |
     | - disk: Choose between 'local' or 'google' storage driver. For Google Drive,
     |         you can use any custom disk name defined in config/filesystems.php
+    | - google_disk: Which filesystems disk holds the Google Drive credentials.
+    |                Only consulted when uploading to Drive, so 'disk' can stay
+    |                'local' while 'use_both_disks' is on.
     | - use_both_disks: If true, saves backups to both local and Google Drive
+    | - compress: If true, streams the dump through gzip into a .sql.gz file,
+    |             so an uncompressed dump never touches the disk. Needs gzip
+    |             and bash on the PATH. Set false to keep plain .sql files.
     | - directory: Custom local directory name where backups will be stored
     | - filename: Customizable naming pattern for backup files
     |   - prefix: Usually database name (defaults to Laravel env value)
     |   - date_format: Timestamp format for unique filenames
     |
-    | Example filename: laravel_2025-01-10_14-30-00.sql
+    | Example filename: laravel_2025-01-10_14-30-00.sql.gz
     |
     */
 
     'storage' => [
         'disk' => 'local',
 
+        'google_disk' => 'google',
+
         'use_both_disks' => false,
+
+        'compress' => true,
 
         'directory' => 'database-backups',
 
@@ -161,7 +165,7 @@ return [
     */
 
     'events' => [
-        BackupCreated::class,
-        BackupFailed::class,
+        MarekMiklusek\DatabaseBackup\Events\BackupCreated::class,
+        MarekMiklusek\DatabaseBackup\Events\BackupFailed::class,
     ],
 ];
