@@ -776,9 +776,5 @@
         }
     },
     "minimum-release-age": 7,
-    "minimum-release-age-exclude": [
-        "symfony/*",
-        "web-auth/webauthn-lib",
-        "marekmiklusek/*"
-    ]
+    "minimum-release-age-exclude": []
 }

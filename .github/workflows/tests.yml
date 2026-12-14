@@ -16,21 +16,10 @@ jobs:
   ci:
     runs-on: ubuntu-latest
 
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: db_password
-          MYSQL_DATABASE: testing
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=3
-
     steps:
+      - name: Start MySQL
+        run: docker run --detach --name mysql --publish 3306:3306 --env MYSQL_ROOT_PASSWORD=db_password --env MYSQL_DATABASE=testing mysql:8.0
+
       - name: Checkout
         uses: actions/checkout@v7
 
@@ -104,6 +93,9 @@ jobs:
           path: tmp/phpstan
           key: ${{ runner.os }}-phpstan-${{ hashFiles('phpstan.neon') }}-${{ github.sha }}
           restore-keys: ${{ runner.os }}-phpstan-${{ hashFiles('phpstan.neon') }}-
+
+      - name: Wait for MySQL
+        run: timeout 60 bash -c 'until docker exec mysql mysqladmin ping --host=127.0.0.1 --user=root --password=db_password --silent; do sleep 1; done'
 
       - name: Tests
         run: composer test
