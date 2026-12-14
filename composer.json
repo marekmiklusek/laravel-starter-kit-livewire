@@ -30,7 +30,6 @@
         "laravel/pao": "^1.1.6",
         "laravel/pint": "^1.32.3",
         "laravel/sail": "^1.71",
-        "laravel/vet": "^0.2.1",
         "mockery/mockery": "^1.6.15",
         "nunomaduro/collision": "^8.9.6",
         "pestphp/pest": "^5.4.0",
@@ -123,9 +122,13 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "laravel/vet": true,
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days"
+            }
         }
     },
     "minimum-stability": "stable",
