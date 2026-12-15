@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Start MySQL
-        run: nohup docker run --detach --name mysql --publish 3306:3306 --env MYSQL_ROOT_PASSWORD=db_password --env MYSQL_DATABASE=testing mysql:8.0 > /tmp/mysql-start.log 2>&1 &
+        run: nohup docker run --detach --name mysql --publish 3306:3306 --env MYSQL_ROOT_PASSWORD=db_password --env MYSQL_DATABASE=laravel_starter_kit_livewire_testing mysql:8.0 > /tmp/mysql-start.log 2>&1 &
 
       - name: Checkout
         uses: actions/checkout@v7
