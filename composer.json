@@ -60,6 +60,7 @@
             "@php -r \"file_put_contents('.github/workflows/tests.yml', str_replace('laravel_starter_kit_livewire_testing', strtolower(preg_replace('/[^A-Za-z0-9]+/', '_', basename(getcwd()))).'_testing', file_get_contents('.github/workflows/tests.yml')));\"",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"file_exists('.env.production') || copy('.env.example', '.env.production');\"",
+            "@php -r \"file_put_contents('.env', preg_replace('/^DB_DATABASE=laravel(?![A-Za-z0-9_])/m', 'DB_DATABASE='.strtolower(preg_replace('/[^A-Za-z0-9]+/', '_', basename(getcwd()))), file_get_contents('.env')));\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
             "npm install",
