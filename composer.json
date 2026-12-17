@@ -77,7 +77,7 @@
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
             "@php artisan clear",
-            "@update:requirements",
+            "composer bump",
             "@php artisan boost:update --ansi || true"
         ],
         "post-root-package-install": [
