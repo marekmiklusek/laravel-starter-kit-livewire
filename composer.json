@@ -56,6 +56,8 @@
     "scripts": {
         "setup": [
             "composer install",
+            "@php -r \"file_put_contents('phpunit.xml', str_replace('laravel_starter_kit_livewire_testing', strtolower(preg_replace('/[^A-Za-z0-9]+/', '_', basename(getcwd()))).'_testing', file_get_contents('phpunit.xml')));\"",
+            "@php -r \"file_put_contents('.github/workflows/tests.yml', str_replace('laravel_starter_kit_livewire_testing', strtolower(preg_replace('/[^A-Za-z0-9]+/', '_', basename(getcwd()))).'_testing', file_get_contents('.github/workflows/tests.yml')));\"",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php -r \"file_exists('.env.production') || copy('.env.example', '.env.production');\"",
             "@php artisan key:generate",
